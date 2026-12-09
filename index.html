@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fighter Club | Artes Marciais em Sorriso - MT</title>
+  <meta name="description" content="Fighter Club, academia de artes marciais em Sorriso - MT. Modalidades, horários e contato.">
+  <meta property="og:title" content="Fighter Club | Artes Marciais em Sorriso - MT">
+  <meta property="og:description" content="Treinamento em artes marciais em Sorriso - MT.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --branco: #FFFFFF;
+      --preto: #111111;
+      --azul: #1769FF;
+      --cinza: #F4F5F7;
+      --texto-suave: #4a4f57;
+      --linha: rgba(17, 17, 17, 0.08);
+      --raio: 18px;
+      --ease: cubic-bezier(.2, .7, .2, 1);
+      --header-h: 72px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      color: var(--preto);
+      background: var(--branco);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button { font: inherit; cursor: pointer; border: 0; background: none; }
+    :focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 4px; }
+
+    h1, h2, h3 { font-family: "Archivo", system-ui, sans-serif; line-height: 1.05; letter-spacing: -0.02em; }
+    .container { width: min(1180px, 92vw); margin: 0 auto; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--azul); margin-bottom: 1rem;
+    }
+    .section-title { font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 900; }
+    .section { padding: clamp(5rem, 10vw, 8rem) 0; position: relative; }
+    .section--cinza { background: var(--cinza); }
+
+    /* ---------- Botões ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: .95rem 1.6rem; border-radius: 999px;
+      font-weight: 600; text-decoration: none; font-size: .95rem;
+      transition: transform .3s var(--ease), background .3s, color .3s, box-shadow .3s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0) scale(.98); }
+    .btn--primario { background: var(--azul); color: var(--branco); box-shadow: 0 10px 30px -10px rgba(23,105,255,.6); }
+    .btn--primario:hover { box-shadow: 0 16px 36px -10px rgba(23,105,255,.75); }
+    .btn--secundario { border: 1.5px solid var(--preto); color: var(--preto); }
+    .btn--secundario:hover { background: var(--preto); color: var(--branco); }
+    .btn[disabled] { opacity: .45; pointer-events: none; }
+
+    /* ---------- Cabeçalho ---------- */
+    .header {
+      position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--header-h);
+      transition: background .4s, box-shadow .4s, backdrop-filter .4s;
+      background: transparent;
+    }
+    .header.is-scrolled {
+      background: rgba(255,255,255,.82);
+      backdrop-filter: saturate(160%) blur(14px);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
+      box-shadow: 0 1px 0 var(--linha);
+    }
+    .header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .logo {
+      font-family: "Archivo", sans-serif; font-weight: 900; font-size: 1.2rem; letter-spacing: .02em;
+      text-decoration: none; display: flex; align-items: center; gap: .55rem;
+      color: var(--branco); transition: color .4s;
+    }
+    .header.is-scrolled .logo { color: var(--preto); }
+    .logo__mark { width: 10px; height: 26px; background: var(--azul); border-radius: 2px; transform: skewX(-12deg); }
+    .nav { display: flex; align-items: center; gap: 2rem; }
+    .nav a:not(.btn) {
+      text-decoration: none; font-size: .9rem; font-weight: 500; position: relative;
+      color: var(--branco); transition: color .4s;
+    }
+    .header.is-scrolled .nav a:not(.btn) { color: var(--preto); }
+    .nav a:not(.btn)::after {
+      content: ""; position: absolute; left: 0; bottom: -6px; height: 2px; width: 100%;
+      background: var(--azul); transform: scaleX(0); transform-origin: right;
+      transition: transform .35s var(--ease);
+    }
+    .nav a:not(.btn):hover::after { transform: scaleX(1); transform-origin: left; }
+    .nav .btn { padding: .65rem 1.2rem; font-size: .88rem; }
+    .header:not(.is-scrolled) .nav .btn--primario { box-shadow: none; }
+
+    .menu-toggle {
+      display: none; width: 44px; height: 44px; border-radius: 12px; position: relative;
+      color: var(--branco);
+    }
+    .header.is-scrolled .menu-toggle { color: var(--preto); }
+    .menu-toggle span {
+      position: absolute; left: 11px; right: 11px; height: 2px; background: currentColor;
+      transition: transform .4s var(--ease), opacity .3s;
+    }
+    .menu-toggle span:nth-child(1) { top: 16px; }
+    .menu-toggle span:nth-child(2) { top: 22px; }
+    .menu-toggle span:nth-child(3) { top: 28px; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    .mobile-menu {
+      position: fixed; inset: var(--header-h) 0 auto 0; z-index: 99;
+      background: var(--branco); padding: 1.5rem 0 2rem; box-shadow: 0 20px 40px -20px rgba(0,0,0,.2);
+      clip-path: inset(0 0 100% 0); transition: clip-path .5s var(--ease);
+    }
+    .mobile-menu.is-open { clip-path: inset(0 0 0 0); }
+    .mobile-menu a {
+      display: block; padding: .9rem 0; text-decoration: none; font-family: "Archivo", sans-serif;
+      font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid var(--linha);
+      opacity: 0; transform: translateY(-8px);
+      transition: opacity .4s var(--ease), transform .4s var(--ease);
+    }
+    .mobile-menu.is-open a { opacity: 1; transform: none; }
+    .mobile-menu.is-open a:nth-child(1) { transition-delay: .05s; }
+    .mobile-menu.is-open a:nth-child(2) { transition-delay: .1s; }
+    .mobile-menu.is-open a:nth-child(3) { transition-delay: .15s; }
+    .mobile-menu.is-open a:nth-child(4) { transition-delay: .2s; }
+    .mobile-menu.is-open a:nth-child(5) { transition-delay: .25s; }
+    .mobile-menu .btn { margin-top: 1.5rem; width: 100%; justify-content: center; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: 100svh; position: relative; overflow: hidden;
+      background: var(--preto); color: var(--branco);
+      display: flex; align-items: flex-end;
+    }
+    .hero__media {
+      position: absolute; inset: -10% 0; z-index: 0;
+    }
+    .hero__media img, .hero__fallback {
+      width: 100%; height: 100%; object-fit: cover; will-change: transform;
+    }
+    .hero__fallback {
+      background:
+        radial-gradient(900px 500px at 85% 20%, rgba(23,105,255,.55), transparent 60%),
+        linear-gradient(135deg, #1b1b1b 0%, #111 60%, #0b0b0b 100%);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to top, rgba(17,17,17,.92) 15%, rgba(17,17,17,.2) 70%, rgba(17,17,17,.35));
+    }
+    .hero__content { position: relative; z-index: 2; padding-bottom: clamp(4rem, 9vh, 7rem); max-width: 760px; }
+    .hero h1 { font-size: clamp(3rem, 9vw, 7rem); font-weight: 900; text-transform: uppercase; }
+    .hero h1 span { color: var(--azul); }
+    .hero__lead { margin-top: 1.5rem; font-size: clamp(1rem, 1.6vw, 1.2rem); max-width: 520px; color: rgba(255,255,255,.85); }
+    .hero__actions { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+    .hero .btn--secundario { border-color: var(--branco); color: var(--branco); }
+    .hero .btn--secundario:hover { background: var(--branco); color: var(--preto); }
+    .scroll-hint {
+      position: absolute; right: 6vw; bottom: 2.5rem; z-index: 2; writing-mode: vertical-rl;
+      font-size: .72rem; letter-spacing: .25em; text-transform: uppercase; color: rgba(255,255,255,.6);
+    }
+
+    /* Animação de entrada do hero */
+    .hero__anim { opacity: 0; transform: translateY(30px); animation: subir .9s var(--ease) forwards; }
+    .hero__anim:nth-child(1) { animation-delay: .15s; }
+    .hero__anim:nth-child(2) { animation-delay: .3s; }
+    .hero__anim:nth-child(3) { animation-delay: .45s; }
+    .hero__anim:nth-child(4) { animation-delay: .6s; }
+    @keyframes subir { to { opacity: 1; transform: none; } }
+
+    /* ---------- Reveal on scroll ---------- */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    .reveal--delay-1 { transition-delay: .1s; }
+    .reveal--delay-2 { transition-delay: .2s; }
+    .reveal--delay-3 { transition-delay: .3s; }
+
+    /* ---------- Modalidades ---------- */
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem; margin-bottom: 3.5rem; }
+    .section-head p { max-width: 380px; color: var(--texto-suave); }
+    .modalidades { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; }
+    .card {
+      position: relative; overflow: hidden; border-radius: var(--raio); background: var(--branco);
+      border: 1px solid var(--linha); transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+      display: flex; flex-direction: column;
+    }
+    .card:hover { transform: translateY(-6px) scale(1.01); box-shadow: 0 30px 60px -30px rgba(17,17,17,.35); }
+    .card__img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--cinza); }
+    .card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+    .card:hover .card__img img { transform: scale(1.06); }
+    .card__body { padding: 1.5rem 1.6rem 1.8rem; }
+    .card__body h3 { font-size: 1.6rem; font-weight: 700; margin-bottom: .6rem; }
+    .card__body p { color: var(--texto-suave); font-size: .95rem; }
+    .card__tag { display: inline-block; margin-top: 1rem; font-size: .8rem; font-weight: 600; color: var(--azul); }
+    .card--vazio {
+      grid-column: 1 / -1; min-height: 240px; align-items: center; justify-content: center;
+      text-align: center; background: var(--cinza); border-style: dashed;
+    }
+    .card--vazio p { color: var(--texto-suave); font-weight: 500; }
+    .modalidades > .card:nth-child(3n+1) { grid-column: span 7; }
+    .modalidades > .card:nth-child(3n+2) { grid-column: span 5; }
+    .modalidades > .card:nth-child(3n) { grid-column: span 6; }
+    .modalidades > .card:nth-child(3n+3) { grid-column: span 6; margin-top: 3rem; }
+    .modalidades > .card--vazio { grid-column: 1 / -1 !important; margin-top: 0 !important; }
+
+    /* ---------- Horários ---------- */
+    .horarios-wrap { overflow-x: auto; border-radius: var(--raio); background: var(--branco); border: 1px solid var(--linha); }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { text-align: left; padding: 1.1rem 1.4rem; border-bottom: 1px solid var(--linha); font-size: .95rem; }
+    th { font-family: "Archivo", sans-serif; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-suave); background: var(--cinza); }
+    tbody tr { transition: background .3s; }
+    tbody tr:hover { background: rgba(23,105,255,.04); }
+    td.vazio { text-align: center; color: var(--texto-suave); padding: 3rem 1rem; }
+
+    /* ---------- Estrutura (galeria) ---------- */
+    .galeria { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 240px; gap: 1.2rem; }
+    .galeria__item { position: relative; overflow: hidden; border-radius: var(--raio); background: var(--cinza); }
+    .galeria__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease), filter .6s; }
+    .galeria__item:hover img { transform: scale(1.05); }
+    .galeria__item:nth-child(6n+1) { grid-column: span 7; grid-row: span 2; }
+    .galeria__item:nth-child(6n+2) { grid-column: span 5; }
+    .galeria__item:nth-child(6n+3) { grid-column: span 5; }
+    .galeria__item:nth-child(6n+4) { grid-column: span 7; }
+    .galeria__item:nth-child(6n+5) { grid-column: span 4; }
+    .galeria__item:nth-child(6n+6) { grid-column: span 8; }
+    .galeria__vazio { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--texto-suave); font-size: .9rem; }
+
+    /* ---------- Contato ---------- */
+    .contato { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: start; }
+    .contato__info { display: grid; gap: 1.8rem; }
+    .info-item h4 { font-family: "Archivo", sans-serif; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-suave); margin-bottom: .4rem; }
+    .info-item p, .info-item a { font-size: 1.1rem; text-decoration: none; }
+    .info-item a:hover { color: var(--azul); }
+    .contato__ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .5rem; }
+    .mapa { border-radius: var(--raio); overflow: hidden; min-height: 360px; background: var(--cinza); position: relative; }
+    .mapa iframe { width: 100%; height: 100%; min-height: 360px; border: 0; display: block; }
+    .mapa__vazio { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--texto-suave); font-size: .95rem; padding: 2rem; text-align: center; }
+
+    /* ---------- Rodapé ---------- */
+    .footer { background: var(--preto); color: rgba(255,255,255,.7); padding: 2.5rem 0; font-size: .88rem; }
+    .footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; }
+    .footer a { color: var(--branco); text-decoration: none; }
+    .footer a:hover { color: var(--azul); }
+
+    /* ---------- Responsivo ---------- */
+    @media (max-width: 900px) {
+      .nav { display: none; }
+      .menu-toggle { display: block; }
+      .modalidades > .card, .modalidades > .card:nth-child(n) { grid-column: 1 / -1; margin-top: 0; }
+      .galeria { grid-template-columns: 1fr 1fr; grid-auto-rows: 200px; }
+      .galeria__item:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+      .galeria__item:nth-child(1) { grid-column: span 2; }
+      .contato { grid-template-columns: 1fr; }
+      .scroll-hint { display: none; }
+    }
+    @media (max-width: 560px) {
+      .galeria { grid-template-columns: 1fr; grid-auto-rows: 240px; }
+      .galeria__item:nth-child(n) { grid-column: 1 / -1; }
+      .hero__actions .btn { width: 100%; justify-content: center; }
+    }
+
+    /* ---------- Movimento reduzido ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important; transition-delay: 0ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      .hero__anim { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="logo" aria-label="Fighter Club - início">
+        <span class="logo__mark" aria-hidden="true"></span>FIGHTER CLUB
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#modalidades">Modalidades</a>
+        <a href="#horarios">Horários</a>
+        <a href="#estrutura">Estrutura</a>
+        <a href="#localizacao">Localização</a>
+        <a href="#contato" class="btn btn--primario">Fale conosco</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="container">
+      <a href="#modalidades">Modalidades</a>
+      <a href="#horarios">Horários</a>
+      <a href="#estrutura">Estrutura</a>
+      <a href="#localizacao">Localização</a>
+      <a href="#contato">Fale conosco</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="hero__media" id="heroMedia">
+        <div class="hero__fallback" id="heroFallback"></div>
+      </div>
+      <div class="hero__content container">
+        <span class="eyebrow hero__anim" style="color:#7fb0ff">Sorriso · MT</span>
+        <h1 class="hero__anim">Fighter<br><span>Club</span></h1>
+        <p class="hero__lead hero__anim">Treinamento em artes marciais para quem quer aprender, evoluir e treinar com regularidade.</p>
+        <div class="hero__actions hero__anim">
+          <a href="#modalidades" class="btn btn--primario">Conheça as modalidades</a>
+          <a href="#contato" class="btn btn--secundario">Entre em contato</a>
+        </div>
+      </div>
+      <span class="scroll-hint">Role</span>
+    </section>
+
+    <!-- ============ MODALIDADES ============ -->
+    <section class="section" id="modalidades">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Modalidades</span>
+            <h2 class="section-title">Treinos</h2>
+          </div>
+          <p>Conheça as modalidades praticadas na academia.</p>
+        </div>
+        <div class="modalidades" id="listaModalidades"></div>
+      </div>
+    </section>
+
+    <!-- ============ HORÁRIOS ============ -->
+    <section class="section section--cinza" id="horarios">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Horários</span>
+            <h2 class="section-title">Turmas</h2>
+          </div>
+          <p>Consulte a modalidade, os dias e os horários de cada turma.</p>
+        </div>
+        <div class="horarios-wrap reveal">
+          <table>
+            <thead>
+              <tr><th scope="col">Modalidade</th><th scope="col">Dias</th><th scope="col">Horário</th><th scope="col">Turma</th></tr>
+            </thead>
+            <tbody id="tabelaHorarios"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESTRUTURA ============ -->
+    <section class="section" id="estrutura">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Estrutura</span>
+            <h2 class="section-title">O espaço</h2>
+          </div>
+        </div>
+        <div class="galeria" id="galeria"></div>
+      </div>
+    </section>
+
+    <!-- ============ LOCALIZAÇÃO E CONTATO ============ -->
+    <section class="section section--cinza" id="localizacao">
+      <div class="container contato" id="contato">
+        <div class="contato__info reveal">
+          <div>
+            <span class="eyebrow">Localização e contato</span>
+            <h2 class="section-title">Venha treinar</h2>
+          </div>
+          <div class="info-item">
+            <h4>Endereço</h4>
+            <p id="txtEndereco">Em breve</p>
+          </div>
+          <div class="info-item">
+            <h4>Instagram</h4>
+            <a href="https://www.instagram.com/fighterclubsorriso/" target="_blank" rel="noopener">@fighterclubsorriso</a>
+          </div>
+          <div class="info-item">
+            <h4>WhatsApp</h4>
+            <p id="txtWhatsapp">Em breve</p>
+          </div>
+          <div class="contato__ctas">
+            <a href="#" class="btn btn--primario" id="btnWhatsapp" target="_blank" rel="noopener" disabled>Chamar no WhatsApp</a>
+          </div>
+        </div>
+        <div class="mapa reveal reveal--delay-1" id="mapa">
+          <div class="mapa__vazio">Mapa disponível em breve.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© <span id="ano"></span> Fighter Club · Sorriso - MT</span>
+      <a href="https://www.instagram.com/fighterclubsorriso/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </footer>
+
+  <script>
+  /* =====================================================================
+     FUNCIONALIDADES (não precisa mexer)
+     ===================================================================== */
+  (function () {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Cabeçalho ao rolar
+    const header = document.getElementById('header');
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Menu mobile
+    const toggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const setMenu = (open) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      mobileMenu.classList.toggle('is-open', open);
+    };
+    toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+    // Revelar elementos ao rolar
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+
+    // Parallax discreto no hero
+    const heroMedia = document.getElementById('heroMedia');
+    if (!reduceMotion) {
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const y = Math.min(window.scrollY, window.innerHeight);
+          heroMedia.style.transform = `translate3d(0, ${y * 0.25}px, 0)`;
+          ticking = false;
+        });
+      }, { passive: true });
+    }
+
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  })();
+  </script>
+
+  <script>
+  /* =====================================================================
+     RENDERIZAÇÃO (não precisa mexer)
+     ===================================================================== */
+  (function () {
+    const C = CONFIGURACAO;
+    const el = (tag, attrs = {}, texto) => {
+      const node = document.createElement(tag);
+      Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+      if (texto !== undefined) node.textContent = texto;
+      return node;
+    };
+
+    // Imagem do hero
+    if (C.imagens.hero) {
+      const img = el('img', { src: C.imagens.hero, alt: 'Treino na Fighter Club', fetchpriority: 'high' });
+      document.getElementById('heroFallback').replaceWith(img);
+    }
+
+    // Modalidades
+    const lista = document.getElementById('listaModalidades');
+    if (C.modalidades.length === 0) {
+      const vazio = el('div', { class: 'card card--vazio reveal' });
+      vazio.appendChild(el('p', {}, 'Modalidades em breve.'));
+      lista.appendChild(vazio);
+    }
+    C.modalidades.forEach((m, i) => {
+      const card = el('article', { class: 'card reveal' + (i % 2 ? ' reveal--delay-1' : '') });
+      const imgWrap = el('div', { class: 'card__img' });
+      if (m.imagem) imgWrap.appendChild(el('img', { src: m.imagem, alt: m.nome, loading: 'lazy' }));
+      const body = el('div', { class: 'card__body' });
+      body.appendChild(el('h3', {}, m.nome));
+      if (m.descricao) body.appendChild(el('p', {}, m.descricao));
+      if (m.info) body.appendChild(el('span', { class: 'card__tag' }, m.info));
+      card.append(imgWrap, body);
+      lista.appendChild(card);
+    });
+
+    // Horários
+    const tbody = document.getElementById('tabelaHorarios');
+    if (C.horarios.length === 0) {
+      const tr = el('tr');
+      const td = el('td', { colspan: '4', class: 'vazio' }, 'Horários em breve.');
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    }
+    C.horarios.forEach(h => {
+      const tr = el('tr');
+      [h.modalidade, h.dias, h.horario, h.turma].forEach(v => tr.appendChild(el('td', {}, v || '-')));
+      tbody.appendChild(tr);
+    });
+
+    // Galeria
+    const galeria = document.getElementById('galeria');
+    const fotos = C.imagens.galeria.filter(Boolean);
+    if (fotos.length === 0) {
+      const vazio = el('div', { class: 'galeria__item' });
+      vazio.appendChild(el('div', { class: 'galeria__vazio' }, 'Fotos em breve.'));
+      galeria.appendChild(vazio);
+    }
+    fotos.forEach((src, i) => {
+      const item = el('div', { class: 'galeria__item reveal' + (i % 2 ? ' reveal--delay-1' : '') });
+      item.appendChild(el('img', { src, alt: 'Estrutura da Fighter Club', loading: 'lazy' }));
+      galeria.appendChild(item);
+    });
+
+    // Contato
+    if (C.endereco) document.getElementById('txtEndereco').textContent = C.endereco;
+    if (C.whatsapp) {
+      document.getElementById('txtWhatsapp').textContent = C.whatsappExibir || C.whatsapp;
+      const btn = document.getElementById('btnWhatsapp');
+      btn.href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent('Olá! Gostaria de informações sobre a Fighter Club.')}`;
+      btn.removeAttribute('disabled');
+    }
+    if (C.mapaEmbed) {
+      const mapa = document.getElementById('mapa');
+      mapa.innerHTML = '';
+      mapa.appendChild(el('iframe', {
+        src: C.mapaEmbed, loading: 'lazy', referrerpolicy: 'no-referrer-when-downgrade',
+        title: 'Mapa da Fighter Club', allowfullscreen: ''
+      }));
+    }
+  })();
+  </script>
+
+  <script>
+  /* =====================================================================
+     CONFIGURAÇÃO — EDITE AQUI
+     Deixe "" ou [] para não exibir. Não há dados fictícios no site.
+     ===================================================================== */
+  const CONFIGURACAO = {
+
+    // ---- Imagens ----
+    // Cole o caminho ou link de cada foto. Ex.: "fotos/hero.jpg" ou "https://..."
+    imagens: {
+      hero: "",                // imagem 1: fundo da primeira seção
+      galeria: [
+        "",                    // imagem 2: estrutura / espaço de treino
+        "",                    // imagem 3
+        "",                    // imagem 4
+        "",                    // imagem 5
+        "",                    // imagem 6
+        ""                     // imagem 7
+      ]
+    },
+
+    // ---- Dados da academia ----
+    endereco: "",              // ex.: "Rua Exemplo, 123 - Bairro, Sorriso - MT, 78890-000"
+    whatsapp: "",              // só números com DDI e DDD, ex.: "5566999999999"
+    whatsappExibir: "",        // como aparece na tela, ex.: "(66) 99999-9999"
+    mapaEmbed: "",             // link do iframe do Google Maps (Compartilhar > Incorporar mapa > src)
+
+    // ---- Modalidades ----
+    // Uma entrada por modalidade confirmada. Ex.:
+    // { nome: "Jiu-Jitsu", descricao: "Texto curto e objetivo.", imagem: "fotos/jiu.jpg", info: "Turmas para iniciantes" }
+    modalidades: [
+    ],
+
+    // ---- Horários ----
+    // Uma linha por turma. Ex.:
+    // { modalidade: "Jiu-Jitsu", dias: "Seg / Qua / Sex", horario: "19:00 - 20:00", turma: "Iniciantes" }
+    horarios: [
+    ]
+  };
+  </script>
+</body>
+</html>
